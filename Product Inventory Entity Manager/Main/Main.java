@@ -1,4 +1,37 @@
-import java.util.*;
+import java.util.Scanner;
+
+public class Main{
+    public static void main(String[] args){
+        try(Scanner sc=new Scanner(System.in)){
+            System.out.println("=== Product Inventory Entity Manager ===");
+
+            System.out.print("Enter Product ID: ");
+            String id=sc.nextLine();
+
+            System.out.print("Enter Product Name: ");
+            String name=sc.nextLine();
+
+            System.out.print("Enter Product Price: ");
+            double price=sc.nextDouble();
+
+            System.out.print("Enter Stock Quantity: ");
+            int stock=sc.nextInt();
+
+            Product p=new Product(id,name,price,stock);
+
+            System.out.print("Enter Discount Percentage: ");
+            double discount=sc.nextDouble();
+
+            p.applyDiscount(discount);
+
+            System.out.println("\nUpdated Product Details");
+            System.out.println("Product ID: "+p.getProductId());
+            System.out.println("Product Name: "+p.getProductName());
+            System.out.println("Price: "+p.getPrice());
+            System.out.println("Stock Quantity: "+p.getStockQuantity());
+        }
+    }
+}
 
 class Product{
     private String productId;
@@ -47,38 +80,5 @@ class Product{
 
     public void applyDiscount(double percentage){
         price=price-(price*percentage/100);
-    }
-}
-
-public class Main{
-    public static void main(String[] args){
-        Scanner sc=new Scanner(System.in);
-
-        System.out.println("=== Product Inventory Entity Manager ===");
-
-        System.out.print("Enter Product ID: ");
-        String id=sc.nextLine();
-
-        System.out.print("Enter Product Name: ");
-        String name=sc.nextLine();
-
-        System.out.print("Enter Product Price: ");
-        double price=sc.nextDouble();
-
-        System.out.print("Enter Stock Quantity: ");
-        int stock=sc.nextInt();
-
-        Product p=new Product(id,name,price,stock);
-
-        System.out.print("Enter Discount Percentage: ");
-        double discount=sc.nextDouble();
-
-        p.applyDiscount(discount);
-
-        System.out.println("\nUpdated Product Details");
-        System.out.println("Product ID : "+p.getProductId());
-        System.out.println("Product Name : "+p.getProductName());
-        System.out.println("Price : "+p.getPrice());
-        System.out.println("Stock Quantity : "+p.getStockQuantity());
     }
 }
