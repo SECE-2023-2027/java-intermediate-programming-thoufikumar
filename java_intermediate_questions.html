@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Core Programming Exercises - Intermediate Cohort</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        @page {
+            size: A4;
+            margin: 20mm 15mm;
+            background-color: #fafbfc;
+        }
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            color: #2d3748;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            font-size: 10.5pt;
+        }
+        .header-container {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .header-container h1 {
+            margin: 0;
+            font-size: 18pt;
+            font-weight: 700;
+        }
+        .header-container p {
+            margin: 8px 0 0 0;
+            font-size: 11pt;
+            opacity: 0.9;
+        }
+        .meta-info {
+            display: table;
+            width: 100%;
+            margin-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 10px;
+            font-size: 9.5pt;
+        }
+        .meta-item {
+            display: table-cell;
+            width: 50%;
+        }
+        .meta-item-right {
+            display: table-cell;
+            width: 50%;
+            text-align: right;
+        }
+        .section-title {
+            font-size: 13pt;
+            color: #2c3e50;
+            border-left: 5px solid #3498db;
+            padding-left: 12px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .instructions {
+            background-color: #ebf8ff;
+            border-left: 4px solid #3182ce;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            font-size: 10pt;
+            color: #2b6cb0;
+        }
+        .question-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .question-header {
+            border-bottom: 1px solid #edf2f7;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+        .question-num {
+            font-size: 11.5pt;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        .tag-container {
+            float: right;
+        }
+        .tag {
+            background-color: #f7fafc;
+            color: #4a5568;
+            border: 1px solid #cbd5e0;
+            font-size: 8pt;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 5px;
+            text-transform: uppercase;
+        }
+        .clear {
+            clear: both;
+        }
+        .description {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        .constraints {
+            background-color: #f7fafc;
+            border-left: 3px solid #cbd5e0;
+            padding: 8px 12px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            font-size: 9.5pt;
+        }
+        .constraints h4 {
+            margin: 0 0 5px 0;
+            color: #4a5568;
+            font-size: 9.5pt;
+        }
+        .test-case-block {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            padding: 12px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 9pt;
+        }
+        .test-case-title {
+            font-family: sans-serif;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 5px;
+            font-size: 9.5pt;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>Java Core Programming Question Bank</h1>
+        <p>Comprehensive Exercises on Object-Oriented Programming for Intermediate Students</p>
+        <div class="meta-info">
+            <div class="meta-item"><strong>Core Focus:</strong> Class, Object, Encapsulation, Inheritance, Polymorphism, Abstraction, Interfaces, Inner Classes</div>
+            <div class="meta-item-right"><strong>Target Audience:</strong> Core Java Learners / Practical Skill Building</div>
+        </div>
+    </div>
+
+    <div class="instructions">
+        <strong>Instructions for Students:</strong>
+        <p style="margin: 5px 0 0 0;">
+            Please read each problem description carefully. Implement standard conventions such as proper access modifiers, private fields with getters/setters, meaningful variable names, and explicit class hierarchies. Test your implementations against the sample cases provided.
+        </p>
+    </div>
+
+    <div class="section-title">Programming Assignments</div>
+
+    <!-- Question 1 -->
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-num">Problem 1: Product Inventory Entity Manager</span>
+            <div class="tag-container">
+                <span class="tag">Class & Object</span>
+                <span class="tag">Encapsulation</span>
+            </div>
+            <div class="clear"></div>
+        </div>
+        <div class="description">
+            Create a class named <code>Product</code> to represent inventory items. The class should have private variables for <code>productId</code> (String), <code>productName</code> (String), <code>price</code> (double), and <code>stockQuantity</code> (int). Provide a parameterized constructor, public getter and setter methods for all fields, and a method <code>applyDiscount(double percentage)</code> that reduces the price by the given percentage.
+        </div>
+        <div class="constraints">
+            <h4>Validation Rules:</h4>
+            <ul>
+                <li>Price cannot be negative. If a negative value is passed to the setter or constructor, set it to 0.0.</li>
+                <li>Stock quantity cannot be negative. If negative, default it to 0.</li>
+            </ul>
+        </div>
+        <div class="test-case-title">Sample Test Case:</div>
+        <div class="test-case-block">
+            <strong>Execution:</strong><br>
+            Product p = new Product("P101", "Laptop", 1000.0, 15);<br>
+            p.applyDiscount(10);<br>
+            System.out.println(p.getPrice());<br>
+            System.out.println(p.getStockQuantity());<br><br>
+            <strong>Output:</strong><br>
+            900.0<br>
+            15
+        </div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-num">Problem 2: Student Gradebook Aggregator</span>
+            <div class="tag-container">
+                <span class="tag">Class & Object</span>
+                <span class="tag">Arrays</span>
+            </div>
+            <div class="clear"></div>
+        </div>
+        <div class="description">
+            Design a <code>Student</code> class that holds information about a student's academic record. It must contain fields for <code>name</code> (String) and an array of marks <code>int[] marks</code>. Write a method <code>calculateAverage()</code> that returns the average score of the student as a double.
+        </div>
+        <div class="constraints">
+            <h4>Validation Rules:</h4>
+            <ul>
+                <li>If the marks array is null or empty, the average score should be 0.0.</li>
+            </ul>
+        </div>
+        <div class="test-case-title">Sample Test Case:</div>
+        <div class="test-case-block">
+            <strong>Execution:</strong><br>
+            Student s = new Student("Alice", new int[]{80, 90, 85});<br>
+            System.out.println(s.calculateAverage());<br><br>
+            <strong>Output:</strong><br>
+            85.0
+        </div>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-num">Problem 3: Bank Account with Transaction Bounds</span>
+            <div class="tag-container">
+                <span class="tag">Encapsulation</span>
+            </div>
+            <div class="clear"></div>
+        </div>
+        <div class="description">
+            Design a class <code>BankAccount</code> containing private fields for <code>accountNumber</code>, <code>accountHolderName</code>, and <code>balance</code>. Provide a constructor and explicit public methods for <code>deposit(double amount)</code> and <code>withdraw(double amount)</code>. Ensure that direct modification of the fields from outside the class is impossible.
+        </div>
+        <div class="constraints">
+            <h4>Validation Rules:</h4>
+            <ul>
+                <li>Depositing a negative or zero value should print "Invalid Deposit Amount".</li>
+                <li>Withdrawing an amount greater than the current balance should print "Insufficient Funds".</li>
+            </ul>
+        </div>
+        <div class="test-case-title">Sample Test Case:</div>
+        <div class="test-case-block">
+            <strong>Execution:</strong><br>
+            BankAccount account = new BankAccount("ACC123", "John", 500.0);<br>
+            account.deposit(200);<br>
+            account.withdraw(800);<br>
+            System.out.println(account.getBalance());<br><br>
+            <strong>Output:</strong><br>
+            Insufficient Funds<br>
+            700.0
+        </div>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-num">Problem 4: Employee Payroll Class Hierarchy</span>
+            <div class="tag-container">
+                <span class="tag">Inheritance</span>
+                <span class="tag">Method Overriding</span>
+            </div>
+            <div class="clear"></div>
+        </div>
+        <div class="description">
+            Create a base class <code>Employee</code> with fields <code>name</code> and <code>baseSalary</code>. Create a subclass <code>Manager</code> that extends <code>Employee</code>. The <code>Manager</code> class should have an additional field called <code>bonus</code>. Override a method <code>calculateSalary()</code> in both classes to return the total earnings.
+        </div>
+        <div class="constraints">
+            <h4>Validation Rules:</h4>
+            <ul>
+                <li>The <code>Manager</code> class must explicitly use <code>super.calculateSalary()</code> or reference base constructor parameters to initialize inherited properties.</li>
+            </ul>
+        </div>
+        <div class="test-case-title">Sample Test Case:</div>
+        <div class="test-case-block">
+            <strong>Execution:</strong><br>
+            Employee emp = new Employee("Bob", 3000);<br>
+            Manager mgr = new Manager("Charlie", 5000, 1500);<br>
+            System.out.println(emp.calculateSalary());<br>
+            System.out.println(mgr.calculateSalary());<br><br>
+            <strong>Output:</strong><br>
+            3000.0<br>
+            6500.0
+        </div>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-num">Problem 5: Vehicle Polymorphic Dispatch Engine</span>
+            <div class="tag-container">
+                <span class="tag">Polymorphism</span>
+                <span class="tag">Dynamic Method Dispatch</span>
+            </div>
+            <div class="clear"></div>
+        </div>
+        <div class="description">
+            Define a superclass <code>Vehicle</code> with a method <code>startEngine()</code> that returns the String <code>"Vehicle engine started"</code>. Create two subclasses: <code>Car</code> and <code>Motorcycle</code>. Override the <code>startEngine()</code> method in both child classes to return distinctive specialized custom phrases. Demonstrate polymorphic execution using a parent class reference array variable.
+        </div>
+        <div class="test-case-title">Sample Test Case:</div>
+        <div class="test-case-block">
+            <strong>Execution:</strong><br>
+            Vehicle v1 = new Car();<br>
+            Vehicle v2 = new Motorcycle();<br>
+            System.out.println(v1.startEngine());<br>
+            System.out.println(v2.startEngine());<br><br>
+            <strong>Output:</strong><br>
+            "Car engine roars"<br>
+            "Motorcycle engine revs"
+        </div>
+    </div>
+
+    <!-- Question 6 -->
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-num">Problem 6: Calculation Method Overloading Toolbox</span>
+            <div class="tag-container">
+                <span class="tag">Polymorphism</span>
+                <span class="tag">Method Overloading</span>
+            </div>
+            <div class="clear"></div>
+        </div>
+        <div class="description">
+            Create a utility class called <code>AreaCalculator</code>. Implement three overloaded variants of a static method named <code>calculateArea()</code>. The first variant calculates the area of a circle taking a single <code>double radius</code> parameter. The second computes a rectangle's area taking <code>double length, double width</code>. The third calculates a square's area taking a single <code>int side</code> parameter.
+        </div>
+        <div class="test-case-title">Sample Test Case:</div>
+        <div class="test-case-block">
+            <strong>Execution:</strong><br>
+            System.out.println(AreaCalculator.calculateArea(5.0)); // Circle<br>
+            System.out.println(AreaCalculator.calculateArea(4, 5)); // Rectangle<br>
+            System.out.println(AreaCalculator.calculateArea(4));    // Square<br><br>
+            <strong>Output:</strong><br>
+            78.53981633974483<br>
+            20.0<br>
+            16.0
+        </div>
+    </div>
+
+    <!-- Question 7 -->
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-num">Problem 7: Abstract Appliance Catalog Workflow</span>
+            <div class="tag-container">
+                <span class="tag">Abstraction</span>
+                <span class="tag">Abstract Class</span>
+            </div>
+            <div class="clear"></div>
+        </div>
+        <div class="description">
+            Create an abstract class <code>Appliance</code> containing a concrete property <code>brand</code> initialized via its constructor, a concrete method <code>turnOn()</code>, and an abstract method <code>makeWork()</code>. Create a subclass <code>WashingMachine</code> that implements the abstract method.
+        </div>
+        <div class="test-case-title">Sample Test Case:</div>
+        <div class="test-case-block">
+            <strong>Execution:</strong><br>
+            Appliance app = new WashingMachine("Whirlpool");<br>
+            app.turnOn();<br>
+            app.makeWork();<br><br>
+            <strong>Output:</strong><br>
+            "Appliance is now powered on."<br>
+            "Washing machine is washing clothes."
+        </div>
+    </div>
+
+    <!-- Question 8 -->
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-num">Problem 8: Abstract Shape Blueprint Strategy</span>
+            <div class="tag-container">
+                <span class="tag">Abstraction</span>
+                <span class="tag">Abstract Class</span>
+            </div>
+            <div class="clear"></div>
+        </div>
+        <div class="description">
+            Design an abstract class <code>Shape</code> with an abstract method <code>double getArea()</code>. Implement two concrete subclasses: <code>Circle</code> (with a radius field) and <code>Rectangle</code> (with width and height fields). Ensure both child components fulfill the area equation calculations.
+        </div>
+        <div class="test-case-title">Sample Test Case:</div>
+        <div class="test-case-block">
+            <strong>Execution:</strong><br>
+            Shape s1 = new Circle(3.0);<br>
+            Shape s2 = new Rectangle(4.0, 5.0);<br>
+            System.out.println(Math.round(s1.getArea()));<br>
+            System.out.println(s2.getArea());<br><br>
+            <strong>Output:</strong><br>
+            28<br>
+            20.0
+        </div>
+    </div>
+
+    <!-- Question 9 -->
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-num">Problem 9: Multiple Interface Integration Schema</span>
+            <div class="tag-container">
+                <span class="tag">Interfaces</span>
+                <span class="tag">Multiple Inheritance</span>
+            </div>
+            <div class="clear"></div>
+        </div>
+        <div class="description">
+            Define an interface <code>Printer</code> with a method <code>void printData()</code>. Define another interface <code>Scanner</code> with a method <code>void scanData()</code>. Create a concrete implementation class called <code>AllInOneDevice</code> that implements both interfaces simultaneously.
+        </div>
+        <div class="test-case-title">Sample Test Case:</div>
+        <div class="test-case-block">
+            <strong>Execution:</strong><br>
+            AllInOneDevice device = new AllInOneDevice();<br>
+            device.printData();<br>
+            device.scanData();<br><br>
+            <strong>Output:</strong><br>
+            "Printing document..."<br>
+            "Scanning document..."
+        </div>
+    </div>
+
+    <!-- Question 10 -->
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-num">Problem 10: Interface Constant and Contract Enforcement</span>
+            <div class="tag-container">
+                <span class="tag">Interfaces</span>
+            </div>
+            <div class="clear"></div>
+        </div>
+        <div class="description">
+            Create an interface <code>TaxRules</code> that declares a constant value <code>double TAX_RATE = 0.15;</code> and an abstract processing contract method <code>double calculateTax(double itemValue)</code>. Implement this interface inside an invoice logging billing application class <code>BillingSystem</code>.
+        </div>
+        <div class="test-case-title">Sample Test Case:</div>
+        <div class="test-case-block">
+            <strong>Execution:</strong><br>
+            TaxRules system = new BillingSystem();<br>
+            System.out.println(system.calculateTax(2000.0));<br><br>
+            <strong>Output:</strong><br>
+            300000.0 / 100 // equivalent to 300.0
+        </div>
+    </div>
+
+    <!-- Question 11 -->
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-num">Problem 11: Outer-Inner Connected Structural Logger</span>
+            <div class="tag-container">
+                <span class="tag">Inner Class</span>
+                <span class="tag">Non-static Inner Class</span>
+            </div>
+            <div class="clear"></div>
+        </div>
+        <div class="description">
+            Create an outer class <code>Computer</code> with a private instance field <code>processorModel</code> (String). Create a public non-static inner class named <code>Processor</code> containing a method <code>displayDetails()</code> that accesses and prints the outer class field.
+        </div>
+        <div class="test-case-title">Sample Test Case:</div>
+        <div class="test-case-block">
+            <strong>Execution:</strong><br>
+            Computer comp = new Computer("Intel i7");<br>
+            Computer.Processor proc = comp.new Processor();<br>
+            proc.displayDetails();<br><br>
+            <strong>Output:</strong><br>
+            "Processor Model: Intel i7"
+        </div>
+    </div>
+
+    <!-- Question 12 -->
+    <div class="question-card">
+        <div class="question-header">
+            <span class="question-num">Problem 12: Static Nested Utility Configuration Wrapper</span>
+            <div class="tag-container">
+                <span class="tag">Inner Class</span>
+                <span class="tag">Static Nested Class</span>
+            </div>
+            <div class="clear"></div>
+        </div>
+        <div class="description">
+            Create an outer class <code>NetworkUtility</code>. Add a public static nested class <code>PingConfig</code> that holds setup variables like <code>int timeout</code> and <code>String targetIp</code>, alongside a constructor to instantiate configurations directly without outer runtime dependencies.
+        </div>
+        <div class="test-case-title">Sample Test Case:</div>
+        <div class="test-case-block">
+            <strong>Execution:</strong><br>
+            NetworkUtility.PingConfig config = new NetworkUtility.PingConfig("192.168.1.1", 3000);<br>
+            System.out.println(config.targetIp + " with timeout " + config.timeout);<br><br>
+            <strong>Output:</strong><br>
+            192.168.1.1 with timeout 3000
+        </div>
+    </div>
+
+</body>
+</html>
